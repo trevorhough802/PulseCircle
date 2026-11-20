@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">PulseCircle</string>
+    <string name="tagline">Encrypted Live Circles</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_map">Live Map</string>
+    <string name="nav_zones">Zones</string>
+    <string name="nav_history">Activity</string>
+    <string name="nav_circle">Circle</string>
+    <string name="status_live_sync">Live Cloud Sync</string>
+    <string name="status_offline_cache">Offline Vault • Queued</string>
+    <string name="e2ee_badge">E2EE AES-256</string>
+    <string name="biometric_prompt_title">Unlock PulseCircle</string>
+    <string name="biometric_prompt_subtitle">Verify identity to access encrypted circle locations and logs</string>
+    <string name="biometric_unlock_button">Unlock with Biometrics</string>
+    <string name="permission_location_title">Live Precision Location</string>
+    <string name="permission_location_body">Enable precise location so your Circle sees live position, speed, and zone arrivals.</string>
+    <string name="permission_location_grant">Enable Live GPS</string>
+    <string name="permission_notifications_grant">Enable Zone Alerts</string>
+    <string name="share_invite_chooser">Share Circle Invite</string>
+    <string name="share_location_chooser">Share Live Location</string>
+    <string name="fgs_notification_title">PulseCircle Live Tracking</string>
+    <string name="fgs_notification_body">Sharing real-time encrypted location with your Circle</string>
+</resources>

@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and sharing preference metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "email": { "type": "string", "description": "Optional user email" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "activeCircleId": { "type": "string", "description": "Selected active circle ID" },
+        "sharingEnabled": { "type": "boolean", "description": "Whether live location sharing is active" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "sharingEnabled", "createdAt", "updatedAt"]
+    },
+    "CircleInvite": {
+      "title": "CircleInvite",
+      "description": "Secret invite lookup document keyed by invite code for joining a circle.",
+      "type": "object",
+      "properties": {
+        "circleId": { "type": "string" },
+        "circleName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "wrappedCircleKey": { "type": "string" },
+        "keyFingerprint": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["circleId", "circleName", "ownerId", "inviteCode", "wrappedCircleKey", "keyFingerprint", "createdAt"]
+    },
+    "Circle": {
+      "title": "Circle",
+      "description": "Location-sharing circle with member list and E2EE key metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "keyFingerprint": { "type": "string" },
+        "wrappedCircleKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "inviteCode", "memberUids", "keyFingerprint", "wrappedCircleKey", "createdAt", "updatedAt"]
+    },
+    "CircleMember": {
+      "title": "CircleMember",
+      "description": "Real-time telemetry and encrypted location snapshot for a circle member.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "speedMps": { "type": "number" },
+        "accuracyMeters": { "type": "number" },
+        "activityStatus": { "type": "string", "enum": ["STILL", "WALKING", "DRIVING"] },
+        "batteryLevel": { "type": "integer" },
+        "charging": { "type": "boolean" },
+        "sharingPaused": { "type": "boolean" },
+        "placeLabel": { "type": "string" },
+        "encryptedTelemetry": { "type": "string" },
+        "telemetryIv": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "latitude", "longitude", "speedMps", "accuracyMeters", "activityStatus", "batteryLevel", "charging", "sharingPaused", "placeLabel", "encryptedTelemetry", "telemetryIv", "memberUids", "createdAt", "updatedAt"]
+    },
+    "GeofenceZone": {
+      "title": "GeofenceZone",
+      "description": "Custom geofencing alert zone inside a circle.",
+      "type": "object",
+      "properties": {
+        "circleId": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "name": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "radiusMeters": { "type": "number" },
+        "alertOnEnter": { "type": "boolean" },
+        "alertOnExit": { "type": "boolean" },
+        "colorHex": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["circleId", "creatorId", "name", "latitude", "longitude", "radiusMeters", "alertOnEnter", "alertOnExit", "colorHex", "memberUids", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "End-to-end encrypted historical location and alert activity entry.",
+      "type": "object",
+      "properties": {
+        "circleId": { "type": "string" },
+        "userId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["LOCATION_PING", "ZONE_ENTER", "ZONE_EXIT", "PROXIMITY_ALERT", "LOW_BATTERY"] },
+        "activityStatus": { "type": "string", "enum": ["STILL", "WALKING", "DRIVING"] },
+        "encryptedPayload": { "type": "string" },
+        "iv": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["circleId", "userId", "memberName", "eventType", "activityStatus", "encryptedPayload", "iv", "memberUids", "createdAt"]
+    },
+    "EncryptedMessage": {
+      "title": "EncryptedMessage",
+      "description": "End-to-end encrypted communication log entry for group coordination.",
+      "type": "object",
+      "properties": {
+        "circleId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "encryptedBody": { "type": "string" },
+        "iv": { "type": "string" },
+        "keyFingerprint": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "CHECK_IN", "SOS_PING", "ETA_SHARE"] },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["circleId", "senderId", "senderName", "encryptedBody", "iv", "keyFingerprint", "messageType", "memberUids", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profiles."
+    },
+    "/circle_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/CircleInvite" },
+      "description": "Exact-code invite lookup documents."
+    },
+    "/circles/{circleId}": {
+      "schema": { "$ref": "#/entities/Circle" },
+      "description": "Shared location circles."
+    },
+    "/circles/{circleId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/CircleMember" },
+      "description": "Live location, speed, status, and battery state per circle member."
+    },
+    "/circles/{circleId}/zones/{zoneId}": {
+      "schema": { "$ref": "#/entities/GeofenceZone" },
+      "description": "Custom geofence zones for a circle."
+    },
+    "/circles/{circleId}/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "E2EE historical location and geofence activity logs."
+    },
+    "/circles/{circleId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/EncryptedMessage" },
+      "description": "E2EE shared communication logs."
+    }
+  }
+}

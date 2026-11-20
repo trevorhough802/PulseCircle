@@ -1,0 +1,6 @@
+{
+  "name": "PulseCircle",
+  "description": "Real-time end-to-end encrypted location sharing, custom geofence alerts, battery & activity tracking, and offline map circles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
